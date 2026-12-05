@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🍺 Advent Verrassing 🍺</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Segoe UI,sans-serif;
+    color:white;
+    min-height:100vh;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.55),
+            rgba(0,0,0,.55)
+        ),
+        url("IMG-20230216-WA0009.jpg");
+
+    background-size: contain;
+    background-color: #000;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    transition:background-image 2s ease;
+}
+
+.container{
+
+    width:min(92%,700px);
+
+    margin:60px auto;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:
+        0 0 40px rgba(0,0,0,.4);
+
+}
+
+h1{
+
+    color:#ffd166;
+    margin-bottom:15px;
+
+}
+
+.subtitle{
+
+    margin-bottom:25px;
+    font-size:1.1rem;
+
+}
+
+input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    margin-bottom:15px;
+
+    font-size:16px;
+
+}
+
+button{
+
+    background:#f4a261;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 30px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+}
+
+button:hover{
+
+    background:#e76f51;
+
+}
+
+#error{
+
+    margin-top:15px;
+    color:#ffb4b4;
+
+}
+
+#success{
+
+    display:none;
+
+    margin-top:25px;
+
+    animation:fadeIn 1s ease;
+
+}
+
+video{
+
+    width:100%;
+
+    border-radius:15px;
+
+    margin-top:20px;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.snow{
+
+    position:fixed;
+
+    top:-30px;
+
+    color:white;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    z-index:999;
+
+    animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+    to{
+        transform:translateY(110vh);
+    }
+
+}
+
+.loading{
+
+    font-size:1.2rem;
+    color:#ffd166;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🍺 Geheime Bier Verrassing 🍺</h1>
+
+<p class="subtitle">
+
+Voer beide geheime codes in om de eindverrassing te ontgrendelen.
+
+</p>
+
+<input
+    id="code1"
+    type="text"
+    placeholder="Code 1">
+
+<input
+    id="code2"
+    type="text"
+    placeholder="Code 2">
+
+<button onclick="checkCodes()">
+
+Ontgrendel 🔓
+
+</button>
+
+<div id="error"></div>
+
+<div id="success">
+
+<h2 style="margin-bottom:20px;">
+
+🎉 Gefeliciteerd! 🎉
+
+</h2>
+
+<p>
+
+Je hebt beide codes gevonden!
+
+<br><br>
+
+Bedankt voor alle gezelligheid,
+mooie herinneringen
+en geweldige bieravonden.
+
+🍻
+
+</p>
+
+<br>
+
+<video
+    id="surpriseVideo"
+    controls>
+
+    <source
+        src="verrassing.mp4"
+        type="video/mp4">
+
+</video>
+
+</div>
+
+</div>
+
+<script>
+
+const juisteCode1 = "MRHOP";
+const juisteCode2 = "PROOST";
+
+const backgrounds = [
+
+"IMG-20230216-WA0009.jpg",
+"IMG-20230719-WA0000.jpg",
+"IMG-20230902-WA0006.jpg",
+"IMG-20231025-WA0057.jpg",
+"IMG-20231025-WA0058.jpg",
+"IMG-20231104-WA0003.jpg",
+"IMG-20240630-WA0045.jpg",
+"IMG-20240917-WA0002.jpg",
+"IMG-20241208-WA0005.jpg",
+"IMG-20250519-WA0000.jpg",
+"IMG-20250525-WA0003.jpg"
+
+];
+
+let currentBackground = 0;
+
+function changeBackground(){
+
+    currentBackground++;
+
+    if(currentBackground >= backgrounds.length){
+
+        currentBackground = 0;
+
+    }
+
+    document.body.style.backgroundImage =
+
+    `linear-gradient(
+        rgba(0,0,0,.55),
+        rgba(0,0,0,.55)
+    ),
+    url('${backgrounds[currentBackground]}')`;
+
+}
+
+setInterval(changeBackground,8000);
+
+function checkCodes(){
+
+    const c1 =
+        document.getElementById("code1")
+        .value
+        .trim();
+
+    const c2 =
+        document.getElementById("code2")
+        .value
+        .trim();
+
+    if(
+        c1 === juisteCode1 &&
+        c2 === juisteCode2
+    ){
+
+        document.getElementById("error")
+            .innerHTML =
+            "";
+
+        document.getElementById("success")
+            .style.display =
+            "block";
+
+        startConfetti();
+
+        const video =
+            document.getElementById(
+                "surpriseVideo"
+            );
+
+        video.currentTime = 0;
+
+        video.play();
+
+        window.scrollTo({
+
+            top:document.body.scrollHeight,
+
+            behavior:"smooth"
+
+        });
+
+    }
+
+    else{
+
+        document.getElementById("error")
+            .innerHTML =
+         "❌ Eén of beide codes zijn onjuist.";
+
+    }
+
+}
+
+function createSnow(){
+
+    const snow =
+        document.createElement("div");
+
+    snow.classList.add("snow");
+
+    snow.innerHTML = "❄";
+
+    snow.style.left =
+        Math.random()
+        * window.innerWidth
+        + "px";
+
+    snow.style.fontSize =
+        (10 + Math.random()*20)
+        + "px";
+
+    const duration =
+        5 + Math.random()*8;
+
+    snow.style.animationDuration =
+        duration + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(()=>{
+
+        snow.remove();
+
+    },duration*1000);
+
+}
+
+setInterval(createSnow,200);
+
+function startConfetti(){
+
+    for(let i=0;i<150;i++){
+
+        const confetti =
+            document.createElement(
+                "div"
+            );
+
+        confetti.innerHTML =
+
+            [
+                "🍺",
+                "🍻",
+                "🎉",
+                "❄️"
+            ][
+                Math.floor(
+                    Math.random()*4
+                )
+            ];
+
+        confetti.style.position =
+            "fixed";
+
+        confetti.style.left =
+            Math.random()*100
+            + "vw";
+
+        confetti.style.top =
+            "-50px";
+
+        confetti.style.zIndex =
+            "9999";
+
+        confetti.style.fontSize =
+            (18 +
+            Math.random()*22)
+            + "px";
+
+        document.body.appendChild(
+            confetti
+        );
+
+        confetti.animate(
+
+            [
+
+                {
+                    transform:
+                    "translateY(0) rotate(0deg)"
+                },
+
+                {
+                    transform:
+                    "translateY(120vh) rotate(720deg)"
+                }
+
+            ],
+
+            {
+
+                duration:
+                3000 +
+                Math.random()*3000,
+
+                easing:
+                "linear"
+
+            }
+
+        );
+
+        setTimeout(()=>{
+
+            confetti.remove();
+
+        },6000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
