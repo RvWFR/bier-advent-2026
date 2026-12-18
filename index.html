@@ -39,35 +39,35 @@ body{
 
     position:fixed;
 
-    left:10px;
-    right:10px;
-    bottom:10px;
+    left:50%;
+    bottom:15px;
 
-    max-width:350px;
+    transform:translateX(-50%);
 
-    margin:auto;
+    width:85%;
 
-    padding:15px;
+    max-width:280px;
 
-    background:rgba(0,0,0,.35);
+    padding:12px;
 
-    backdrop-filter:blur(8px);
+    background:rgba(0,0,0,.22);
 
-    border-radius:20px;
+    backdrop-filter:blur(4px);
+
+    border-radius:18px;
 
     text-align:center;
 
 }
 h1{
-    font-size:1.2rem;
+    font-size:1rem;
+    margin-bottom:8px;
 }
 
 .subtitle{
-    font-size:0.8rem;
-    margin-bottom:15px;
-
+    font-size:0.75rem;
+    margin-bottom:10px;
 }
-
 input{
 
     width:100%;
@@ -234,7 +234,7 @@ en geweldige bieravonden.
     controls>
 
     <source
-        src="verrassing.mp4"
+        src="VID-20261205-WA0001"
         type="video/mp4">
 
 </video>
@@ -245,8 +245,8 @@ en geweldige bieravonden.
 
 <script>
 
-const juisteCode1 = "MRHOP";
-const juisteCode2 = "PROOST";
+const juisteCode1 = "16201113";
+const juisteCode2 = "6249118";
 
 const backgrounds = [
 
@@ -305,49 +305,57 @@ function checkCodes(){
         c2 === juisteCode2
     ){
 
-        document.getElementById("error")
-            .innerHTML =
-            "";
+        document.getElementById("error").innerHTML = "";
 
-        document.getElementById("success")
-            .style.display =
-            "block";
-document.querySelector(".container").style.display = "none";
+        document.getElementById("code1").style.display = "none";
+        document.getElementById("code2").style.display = "none";
+        document.querySelector("button").style.display = "none";
+        document.querySelector(".subtitle").style.display = "none";
+
+        document.getElementById("success").style.display = "block";
 
         startConfetti();
 
         const video =
-            document.getElementById(
-                "surpriseVideo"
-            );
+            document.getElementById("surpriseVideo");
 
         video.currentTime = 0;
 
         video.play();
-if (video.requestFullscreen) {
-    video.requestFullscreen();
-}
 
-        window.scrollTo({
+    }
 
-            top:document.body.scrollHeight,
+    else if(
+        c1 === juisteCode1
+    ){
 
-            behavior:"smooth"
+        document.getElementById("error").innerHTML = `
+            ✅ Eerste code correct!
+            <br><br>
 
-        });
+            <video
+                width="100%"
+                controls
+                autoplay
+                style="border-radius:15px;margin-top:10px;">
+
+                <source
+                    src="VID-20261218-WA0011"
+                    type="video/mp4">
+
+            </video>
+        `;
 
     }
 
     else{
 
-        document.getElementById("error")
-            .innerHTML =
-         "❌ Eén of beide codes zijn onjuist.";
+        document.getElementById("error").innerHTML =
+            "❌ Eén of beide codes zijn onjuist.";
 
     }
 
 }
-
 function createSnow(){
 
     const snow =
